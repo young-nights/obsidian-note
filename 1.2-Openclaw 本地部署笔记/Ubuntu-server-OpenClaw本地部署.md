@@ -4,14 +4,11 @@ tags:
 created: 2026-04-02 18:19:00
 ---
 
+# OpenClaw的本地部署
 
-# <font size=4>OpenClaw的本地部署</font>
+## Docker的安装
 
-## <font size=3>Docker的安装</font>
-
-### <font size=2>前置条件检查</font>
-
-<font size=2>
+### 前置条件检查
 
 ```bash
 # 1. 刷新本地 APT 软件源索引
@@ -53,11 +50,7 @@ sudo usermod -aG docker $USER
 newgrp docker
 ```
 
-</font>
-
-### <font size=2>Docker Compose 安装</font>
-
-<font size=2>
+### Docker Compose 安装
 
 > [!warning]
 > 如果之前系统上安装了docker，但是没有安装docker compose，就执行以下操作
@@ -86,11 +79,7 @@ docker compose version
 
 ```
 
-</font>
-
-## <font size=3>推荐部署方式：官方一键脚本（最简单）</font>
-
-<font size=2>
+## 推荐部署方式：官方一键脚本（最简单）
 
 ```bash
 # 克隆官方仓库（包含 docker-compose.yml 和 docker-setup.sh）
@@ -102,22 +91,14 @@ chmod +x docker-setup.sh
 ./docker-setup.sh
 ```
 
-</font>
-
 ![onboard面板](./images/openclaw-config-1.png)
 
-### <font size=2>1. 等待部署完成，进入onbaord配置</font>
-
-<font size=2>
+### 1. 等待部署完成，进入onbaord配置
 
 > [!warning]
 > 这里选择Yes
 
-</font>
-
 ![onboard配置1](./images/openclaw-config-2.png)
-
-<font size=2>
 
 > [!warning]
 > 重新进入 onboarding 界面
@@ -134,33 +115,21 @@ docker compose run --rm openclaw-cli onboard
 > [!warning]
 > 选择QuickStart（快速开始）
 
-</font>
-
 ![onboarding 配置2](./images/openclaw-config-3.png)
-
-<font size=2>
 
 > [!warning]
 > 选择大模型（推荐使用minimax）
 
 这里需要说明的是,下方通过一系列验证，更正一下步骤2，选择`MiniMax M2.5(CN)`版本，同时更正一下步骤4，选择`minimax/MiniMax-M2.1`版本，测试通过，否则API_Key可能无法使用，这里可以对不同模型进行尝试，更正步骤为测试通过案例。
 
-</font>
-
 ![onboarding 配置3](./images/openclaw-config-4.png)
-
-<font size=2>
 
 > [!warning]
 > 选择连接的设备用于对话
 
-</font>
-
 ![onboarding 配置4](./images/openclaw-config-5.png)
 
-### <font size=2>2. 重启后的操作</font>
-
-<font size=2>
+### 2. 重启后的操作
 
 > [!warning]
 > 重新启动openclaw后台
@@ -182,20 +151,12 @@ docker compose up -d
 
 ```
 
-</font>
-
-### <font size=2>3. 对话失败问题点</font>
-
-<font size=2>
+### 3. 对话失败问题点
 
 > [!warning]
 > 在openclaw启动后，利用Telegram对话无反应问题分析
 
-</font>
-
 ![日志](./images/openclaw-config-6.png)
-
-<font size=2>
 
 > [!info]
 >
@@ -253,11 +214,7 @@ docker compose logs openclaw-gateway --tail 20
 
 ```
 
-</font>
-
 ![日志验证](./images/openclaw-config-8.png)
-
-<font size=2>
 
 > [!tip]
 >
@@ -292,13 +249,9 @@ docker compose logs openclaw-gateway --tail 20
 > curl -v https://api.telegram.org/bot85852xxxxxx：AAFwNGYJJVRxxxxxxxxx/getMe>
 > ```
 
-</font>
-
 ![连接测试](./images/openclaw-config-9.png)
 
-#### <font size=2>配对 pairing code</font>
-
-<font size=2>
+#### 配对 pairing code
 
 收到 Telegram 回复的 pairing code（配对码，通常是 8 位大写字母+数字，比如 ABCD1234）后，说明你的 Telegram Bot 已经连上 OpenClaw Gateway，但还需要在服务器端批准（approve） 这个配对请求，才能让你的 Telegram 账号正式授权使用 OpenClaw（发送命令、接收回复等）。
 
@@ -322,23 +275,15 @@ docker compose run --rm openclaw-cli pairing approve telegram <你的配对码>
 # docker compose run --rm openclaw-cli pairing approve telegram ZVB6R53M
 ```
 
-</font>
-
 ![配对成功](./images/openclaw-config-10.png)
 
-#### <font size=2>如果bot的API不对，重新修改</font>
-
-<font size=2>
+#### 如果bot的API不对，重新修改
 
 ```bash
 docker compose run --rm openclaw-cli channels add
 ```
 
-</font>
-
-#### <font size=2>查看日志指令</font>
-
-<font size=2>
+#### 查看日志指令
 
 ```bash
 # 查看服务器日志确认收到消息
@@ -348,4 +293,3 @@ docker compose logs -f openclaw-gateway | grep -i telegram
 docker compose logs -f openclaw-gateway
 ```
 
-</font>

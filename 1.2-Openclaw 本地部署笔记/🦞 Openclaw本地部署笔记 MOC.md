@@ -7,7 +7,7 @@ type: MOC
 status: active
 folder: Openclaw本地部署笔记
 ---
-# <font size=4>🦞 Openclaw 本地部署笔记 MOC</font>
+# 🦞 Openclaw 本地部署笔记 MOC
 
 > **Openclaw本地部署笔记** 的内容地图（Map of Content）。一个入口，串联所有相关笔记。
 
@@ -53,7 +53,6 @@ dv.table(["属性", "值"], [
 
 - [ ] 补充常见问题排查文档
 
-
 ## 🕐 最近修改（7 天内）
 
 ```dataviewjs
@@ -74,7 +73,6 @@ dv.table(["笔记", "标签", "修改时间"], recent.map(p => [
   p.file.mtime.toFormat("DD HH:mm")
 ]));
 ```
-
 
 ## 🏷️ 按标签聚合
 

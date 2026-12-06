@@ -1,9 +1,7 @@
 
-# <font size=4>Windows安装 miniconda</font>
+# Windows安装 miniconda
 
-## <font size=3>一、下载</font>
-
-<font size=2>
+## 一、下载
 
 **下载网址**
 ▪️官方网址：https://repo.anaconda.com/miniconda/
@@ -12,11 +10,7 @@
 🏷️**下载版本**
 Miniconda3-latest-Windows-x86_x64.exe
 
-</font>
-
-## <font size=3>二、安装</font>
-
-<font size=2>
+## 二、安装
 
 双击下载的.exe按照引导步骤操作即可
 
@@ -37,11 +31,7 @@ Miniconda3-latest-Windows-x86_x64.exe
 安装完成
 ![安装完成](./images/Index-tts-picture7.png)
 
-</font>
-
-## <font size=3>三、打开Anaconda Prompt</font>
-
-<font size=2>
+## 三、打开Anaconda Prompt
 
 > [!warning]
 > ⚠️ 由于在安装的时候没有将 miniconda 添加到环境变量中(官方不推荐添加环境变量)，需要在 anaconda prompt 中使用 conda 命令。
@@ -50,11 +40,7 @@ Miniconda3-latest-Windows-x86_x64.exe
 
 ![查看版本信息](./images/Index-tts-picture8.png)
 
-</font>
-
-## <font size=3>四、镜像设置</font>
-
-<font size=2>
+## 四、镜像设置
 
 > [!warning]
 > 在中国，由于网络环境的原因，访问默认的 Conda 资源库可能会比较慢，为了加快下载速度，可以设置国内的镜像源。
@@ -78,4 +64,3 @@ conda config --remove-key channels
 ```bash
 conda config --show channels
 ```
-</font>

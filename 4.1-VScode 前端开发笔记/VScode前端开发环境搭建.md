@@ -4,19 +4,13 @@ tags:
 created: 2026-04-05 07:13:00
 ---
 
-# <font size=4>Windows + VScode 前端开发环境搭建</font>
-
-<font size=2>
+# Windows + VScode 前端开发环境搭建
 
 本文档针对 Windows 平台 + VSCode，帮助你快速搭建完整的开发环境。最终目标是实现 LVGL 风格的丝滑 UI（Vite + Svelte 5 Runes + 后端 API）。
 
-</font>
+## 一、安装 Node.js
 
-## <font size=3>一、安装 Node.js</font>
-
-### <font size=2>安装</font>
-
-<font size=2>
+### 安装
 
 - 推荐版本：Node.js 22.x 或 24.x LTS（2026 年 4 月当前稳定推荐）
 - 下载地址：https://nodejs.org → 选择 LTS 版本（推荐安装 .msi 安装包）
@@ -54,12 +48,7 @@ npm -v
 npm install -g pnpm
 ```
 
-</font>
-
-
-### <font size=2>关于 .pnpm-store </font>
-
-<font size=2>
+### 关于 .pnpm-store
 
 在运行了 `pnpm install` 指令后，会在根目录下产生一个.pnpm-store（或叫 pnpm store），这个不是之前安装的 pnpm 本身，而是 pnpm 用来保存所有依赖包的全局缓存仓库。
 
@@ -118,13 +107,7 @@ pnpm install
 pnpm store path
 ```
 
-</font>
-
-
-## <font size=3>二、安装 VScode 插件</font>
-
-<font size=2>
+## 二、安装 VScode 插件
 
 （待补充）
 
-</font>

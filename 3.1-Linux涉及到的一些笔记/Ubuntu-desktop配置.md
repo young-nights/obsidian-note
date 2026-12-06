@@ -1,29 +1,22 @@
 
+# Ubuntu初始软件配置与安装
 
-# <font size=4>Ubuntu初始软件配置与安装</font>
-
-## <font size=3>一、软件安装</font>
-
-<font size=2>
+## 一、软件安装
 
 ```bash
 
-# <font size=4>Git安装</font>
+# Git安装
 
 sudo apt install git
 
-# <font size=4>vim安装</font>
+# vim安装
 
 sudo apt install vim
 ```
 
 ---
 
-</font>
-
-## <font size=3>二、网络配置</font>
-
-<font size=2>
+## 二、网络配置
 
 ℹ️ Ubuntu 虚拟机的网络是通过 Virtual Box 与 Windows 电脑进行本地桥接得到的，在使用 Ubuntu（主要是 VirtualBox 虚拟机）中配置网络时，主要有以下几种选择：
 
@@ -62,7 +55,7 @@ sudo apt install vim
 
 ```bash
 
-# <font size=4>在Windows的命令提示符中查看宿主机的IP地址，网关IP以及子网掩码等信息</font>
+# 在Windows的命令提示符中查看宿主机的IP地址，网关IP以及子网掩码等信息
 
 ipconfig
 ```
@@ -76,7 +69,7 @@ ipconfig
 
 ```bash
 
-# <font size=4>在Windows的命令提示符中ping通Ubuntu的网络</font>
+# 在Windows的命令提示符中ping通Ubuntu的网络
 
 ping 192.168.1.166
 ```
@@ -85,40 +78,32 @@ ping 192.168.1.166
 
 ---
 
-</font>
+## 三、个性化配置
 
-## <font size=3>三、个性化配置</font>
-
-### <font size=2>终端颜色配置</font>
-
-<font size=2>
+### 终端颜色配置
 
 ```bash
 
-# <font size=4>生成默认颜色配置：</font>
+# 生成默认颜色配置：
 
 						dircolors -p > ~/.dircolors
 
-# <font size=4>编辑颜色规则： </font>
+# 编辑颜色规则： 
 
 						nano ~/.dircolors
 
-# <font size=4>找到DIR条目并修改：</font>
+# 找到DIR条目并修改：
 
 						DIR 01;36  # 目录颜色：粗体 + 青色
 
-# <font size=4>加载配置到 ~/.bashrc：</font>
+# 加载配置到 ~/.bashrc：
 
 						echo 'eval "$(dircolors ~/.dircolors)"' >> ~/.bashrc
 						source ~/.bashrc
 
 ```
 
-</font>
-
-## <font size=3>四、Windows 和 Ubuntu 文件互传</font>
-
-<font size=2>
+## 四、Windows 和 Ubuntu 文件互传
 
 **开启 Ubuntu 下的 FTP 服务**
 
@@ -156,18 +141,14 @@ sudo /etc/init.d/vsftpd restart
 Ubuntu 作为 FTP 服务器， FileZilla 作为 FTP 客户端，客户端要连接到服务器上，打开站点管理器，点击：文件->站点管理器，打开以后如图所示。
 ![FileZilla](img_ftp_3.png)
 
-</font>
-
-## <font size=3>五、Ubuntu 下 NFS和SSH 服务开启</font>
-
-<font size=2>
+## 五、Ubuntu 下 NFS和SSH 服务开启
 
 **NFS服务开启**
 ℹ️ NFS（Network File System，网络文件系统）是一种由Sun Microsystems在1984年开发的分布式文件系统协议，允许客户端计算机像访问本地存储一样通过网络访问服务器上的文件。其核心目标是实现跨平台的共享存储，通过透明的远程文件访问简化数据管理。
 
 ```bash
 
-# <font size=4>安装NFS</font>
+# 安装NFS
 
 sudo apt-get install nfs-kernel-server rpcbind
 ```
@@ -175,7 +156,7 @@ sudo apt-get install nfs-kernel-server rpcbind
 
 ```bash
 
-# <font size=4>打开nfs配置文件</font>
+# 打开nfs配置文件
 
 sudo vim /etc/exports
 ```
@@ -185,7 +166,7 @@ sudo vim /etc/exports
 
 ```bash
 
-# <font size=4>重启nfs服务</font>
+# 重启nfs服务
 
 sudo /etc/init.d/nfs-kernel-server restart
 ```
@@ -198,47 +179,43 @@ ssh 的配置文件为 /etc/ssh/sshd_config ，使用默认配置即可
 
 ```bash
 
-# <font size=4>更新apt</font>
+# 更新apt
 
 sudo apt update
 
-# <font size=4>自动确认并安装ssh服务</font>
+# 自动确认并安装ssh服务
 
 sudo apt install openssh-server -y
 
-# <font size=4>检查状态(应该显示active（running）)</font>
+# 检查状态(应该显示active（running）)
 
 sudo systemctl status ssh
 
-# <font size=4>如果没启动，手动启动</font>
+# 如果没启动，手动启动
 
 sudo systemctl start ssh
 
-# <font size=4>建议设置成开机启动</font>
+# 建议设置成开机启动
 
 sudo systemctl enable ssh
 
-# <font size=4>如果没开ufw可以跳过这一步，一般桌面版默认没开启，服务器版有些会开启</font>
+# 如果没开ufw可以跳过这一步，一般桌面版默认没开启，服务器版有些会开启
 
-# <font size=4>允许ssh通过ufw防火墙</font>
+# 允许ssh通过ufw防火墙
 
 sudo ufw allow ssh
 
-# <font size=4>重启建议防火墙</font>
+# 重启建议防火墙
 
 sudo ufw reload
 
-# <font size=4>查询Ubuntu的IP地址</font>
+# 查询Ubuntu的IP地址
 
 ip addr show | grep inet
 hostname -I
 ```
 
-</font>
-
-## <font size=3>六、交叉编译工具链安装</font>
-
-<font size=2>
+## 六、交叉编译工具链安装
 
 Ubuntu 默认自带的编译器是基于X86框架的 GCC 编译器，现在需要编译ARM框架的代码，X86下的GCC编译器就不适用，因此需要安装一个运行在X86框架上的GCC编译器。Linaro官网链接：[Linaro下载链接](developer.arm.com/downloads/-/arm-gnu-toolchain-downloads)
 
@@ -261,19 +238,19 @@ Ubuntu 默认自带的编译器是基于X86框架的 GCC 编译器，现在需�
 
 ```bash
 
-# <font size=4>1.检查目标目录是否存在</font>
+# 1.检查目标目录是否存在
 
 ls -a ~/linux/tool
 
-# <font size=4>1.1 如果不存在，创建目标目录 </font>
+# 1.1 如果不存在，创建目标目录 
 
 sudo mkdir ~/linux/tool
 
-# <font size=4>1.2 再次检查目录是否存在</font>
+# 1.2 再次检查目录是否存在
 
 ls -a ~/linux/tool 
 
-# <font size=4>2. 刚下载玩的包在Downloads文件夹中，移动到目标目录</font>
+# 2. 刚下载玩的包在Downloads文件夹中，移动到目标目录
 
 mv ~/Downloads/文件名 ~/linux/tool
 ```
@@ -282,19 +259,19 @@ mv ~/Downloads/文件名 ~/linux/tool
 
 ```bash
 
-# <font size=4>进入 /linux/tool 文件夹中，然后拷贝到 usr/local/arm 文件夹中</font>
+# 进入 /linux/tool 文件夹中，然后拷贝到 usr/local/arm 文件夹中
 
 sudo cp arm-gnu-toolchain-14.3.rel1-x86_64-arm-none-linux-gnueabihf.tar.xz /usr/local/arm/ -f
 
-# <font size=4>解压工具链压缩包</font>
+# 解压工具链压缩包
 
 sudo tar -vxf arm-gnu-toolchain-14.3.rel1-x86_64-arm-none-linux-gnueabihf.tar.xz
 
-# <font size=4>修改环境变量</font>
+# 修改环境变量
 
 sudo vim /etc/profile
 
-# <font size=4>打开 /etc/profile 以后，在文件末尾添加环境变量</font>
+# 打开 /etc/profile 以后，在文件末尾添加环境变量
 
 export PATH=$PATH:/usr/local/arm/arm-gnu-toolchain-14.3-rel1-x86_64-arm-none-linux-gnueabihf/bin
 ```
@@ -306,9 +283,5 @@ export PATH=$PATH:/usr/local/arm/arm-gnu-toolchain-14.3-rel1-x86_64-arm-none-lin
 arm-none-linux-gnueabihf-gcc --version
 ```
 
-</font>
+## 七、
 
-## <font size=3>七、</font>
-<font size=2>
-
-</font>

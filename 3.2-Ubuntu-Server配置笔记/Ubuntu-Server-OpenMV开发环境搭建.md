@@ -1,10 +1,7 @@
 
+# OpenMV-Linux环境配置
 
-# <font size=4>OpenMV-Linux环境配置</font>
-
-## <font size=3>一、Docker Build</font>
-
-<font size=2>
+## 一、Docker Build
 
 - 安装Docker在Ubuntu上运行
   
@@ -33,12 +30,12 @@ cd openmv
 
 ```bash
 
-# <font size=4>1. 创建并编辑 Docker 配置文件</font>
+# 1. 创建并编辑 Docker 配置文件
 
 sudo mkdir -p /etc/docker
 sudo nano /etc/docker/daemon.json
 
-# <font size=4>2. 粘贴复制以下内容到daemon.json文件中</font>
+# 2. 粘贴复制以下内容到daemon.json文件中
 
 {
   "registry-mirrors": [
@@ -53,7 +50,7 @@ sudo nano /etc/docker/daemon.json
   ]
 }
 
-# <font size=4>3. 保存退出（Ctrl+O → Enter → Ctrl+X），然后重启 Docker 服务</font>
+# 3. 保存退出（Ctrl+O → Enter → Ctrl+X），然后重启 Docker 服务
 
 sudo systemctl daemon-reload
 sudo systemctl restart docker
@@ -130,15 +127,15 @@ sudo systemctl restart docker
 ```bash
 cd ~/openmv/docker
 
-# <font size=4>先构建镜像</font>
+# 先构建镜像
 
 docker build -t openmv-builder:latest -f Dockerfile .
 
-# <font size=4>如果已经构建就启动镜像(这一步可忽略)</font>
+# 如果已经构建就启动镜像(这一步可忽略)
 
 docker run --rm -it openmv-builder:latest bash
 
-# <font size=4>make TARGET=<你的板型></font>
+# make TARGET=<你的板型>
 
 make TARGET=OPENMV4 #针对H7
 ```
@@ -166,11 +163,7 @@ make TARGET=OPENMV4 #针对H7
 
 ---
 
-</font>
-
-## <font size=3>二、构建自己的docker容器</font>
-
-<font size=2>
+## 二、构建自己的docker容器
 
 > [!info]
 > 在配置自己的OpenMV的开发环境之前，对于Ubuntu-Server-20.04.6版本需要先进行一些准备配置：
@@ -181,11 +174,7 @@ make TARGET=OPENMV4 #针对H7
 >
 > 3. 在自己的Github仓库中Fork官方的OpenMV的源码，稍后配置时需要用到；
 
-</font>
-
-### <font size=2>- 准备工作**1. Fork官方的openmv源码到自己的Github仓库**</font>
-
-<font size=2>
+### - 准备工作**1. Fork官方的openmv源码到自己的Github仓库**
 
 ![openmv源码克隆](openmv-cfg-1.png)
 
@@ -196,30 +185,21 @@ make TARGET=OPENMV4 #针对H7
 **注意：必须使用git clone ssh进行克隆，使用HTTP下载到本地不存在.git文件，这样后面的.gitmodules无法正常拉取子模块**
 ```bash
 
-# <font size=4>这里按需改成自己的仓库地址</font>
+# 这里按需改成自己的仓库地址
 
 git clone git@github.com:young-nights/openmv-firmware.git
 
-# <font size=4>tree 查看克隆的目录</font>
+# tree 查看克隆的目录
 
 tree -d -L 2 self-openmv
 ```
 ![openmv源码克隆](openmv-cfg-2.png)
 
-</font>
-
-### <font size=2>- 代码裁剪</font>
-
-<font size=2>
+### - 代码裁剪
 
 （待补充）
 
-</font>
-
-### <font size=2>- 自定义板子代码移植</font>
-
-<font size=2>
+### - 自定义板子代码移植
 
 （待补充）
 
-</font>

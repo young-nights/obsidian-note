@@ -1,21 +1,14 @@
 
+# B站开源文本转语音IndexTTS项目
 
-# <font size=4>B站开源文本转语音IndexTTS项目</font>
-
-## <font size=3>一、安装 ffmpeg</font>
-
-<font size=2>
+## 一、安装 ffmpeg
 
 > [!info]
 > ℹ️ FFmpeg是一个开源的多媒体框架，能够记录、转换和流媒体处理音视频数据，它包含了一系列的工具和库，支持大量的多媒体格式，并能在不同的操作系统上运行，包括Windows、MacOS和Linux等。
 >
 > [📑Windows安装FFmpeg](./Windows安装FFmpeg.md)
 
-</font>
-
-## <font size=3>二、安装 Miniconda</font>
-
-<font size=2>
+## 二、安装 Miniconda
 
 > [!info]
 > ℹ️ Conda 是一个开源的软件包管理和环境管理系统，适用于多种语言（如Python、R等），主要用于数据科学，机器学习等领域。它不仅能够帮助用户安装和管理软件包，还能创建和管理独立的运行环境，以便于处理不同项目间的依赖关系冲突。Conda通过其强大的依赖解析能力，可以确保安装的所有软件包和谐共存。
@@ -32,11 +25,7 @@
 
 [📑Windows安装 miniconda](./Windows安装Miniconda.md)
 
-</font>
-
-## <font size=3>三、创建项目conda环境</font>
-
-<font size=2>
+## 三、创建项目conda环境
 
 ```bash
 #先创建index-tts项目环境同时配置指定版本的Python环境
@@ -45,11 +34,7 @@ conda create -n index-tts python=3.10
 conda activate index-tts
 ```
 
-</font>
-
-## <font size=3>四、安装 Pynini</font>
-
-<font size=2>
+## 四、安装 Pynini
 
 > [!info]
 > ℹ️ Pynini 是一个基于开源的有限状态转换器(Finite-State Transducer, FST)库——OpenFst 的 Python 绑定。它允许用户在Python环境中利用有限状态机的强大功能进行字符串处理、自然语言处理(NLP)等任务。Pynini特别适用于需要复杂规则和转换的应用场景，例如拼音纠正、形态分析、语音识别中的语言模型构建等。
@@ -62,22 +47,14 @@ conda install -c conda-forge pynini==2.1.6
 pip install WeTextProcessing --no-deps
 ```
 
-</font>
-
-## <font size=3>五、安装 PyTorch</font>
-
-<font size=2>
+## 五、安装 PyTorch
 
 > [!info]
 > ℹ️ **PyTorch 是一个开源的机器学习库** ，主要用于自然语言处理、计算机视觉等领域中的应用，是学术界和工业界 **广泛使用的深度学习框架之一**。
 
 [📑安装 PyTorch](./安装Pytroch.md)
 
-</font>
-
-## <font size=3>六、下载代码</font>
-
-<font size=2>
+## 六、下载代码
 
 > [!warning]
 > 这里特别说明一下，这个教程是笔者根据B站上的 FutureAI实验室 这个up主的内容复刻它敲出来的，由于代码更新迭代，完全按照up的步骤进行配置会产生无法运行的问题，下面会详细说明，这里可行的代码会上传到笔者自己的github上，因此就不写克隆官方代码的方案了。
@@ -85,17 +62,13 @@ pip install WeTextProcessing --no-deps
 [📑问题详述](./问题详述.md)
 
 ```bash
-# <font size=4>点击鼠标右键，打开gitbash，运行以下代码下载官网的v1.5.0版本代码</font>
-# <font size=4>--depth 1 表示只下载该 Tag 的快照，不带其他历史，体积最小</font>
+# 点击鼠标右键，打开gitbash，运行以下代码下载官网的v1.5.0版本代码
+# --depth 1 表示只下载该 Tag 的快照，不带其他历史，体积最小
 git clone --branch v1.5.0 --depth 1 https://github.com/index-tts/index-tts.git
 #或者通过下面这个链接直接下载
 ```
 
-</font>
-
-## <font size=3>七、安装项目依赖</font>
-
-<font size=2>
+## 七、安装项目依赖
 
 ```bash
 #先转到指定盘符（此处以D盘为例）
@@ -108,11 +81,7 @@ pip install gradio modelscope
 
 ```
 
-</font>
-
-## <font size=3>八、模型下载</font>
-
-<font size=2>
+## 八、模型下载
 
 > [!info]
 > ℹ️ IndexTTS 目前有两个版本，分别为 IndexTTS 和 IndexTTS-1.5  ，**1.5版本显著提升了模型的稳定性和英语语言性能**。根据需要选择一个版本下载即可
@@ -129,11 +98,7 @@ modelscope download --model IndexTeam/IndexTTS-1.5 --local_dir models/IndexTTS-1
 modelscope download --model IndexTeam/IndexTTS --local_dir models/IndexTTS
 ```
 
-</font>
-
-## <font size=3>九、启动Web界面</font>
-
-<font size=2>
+## 九、启动Web界面
 
 **IndexTTS-1.5**
 
@@ -147,4 +112,3 @@ python webui.py --model_dir models/IndexTTS-1.5
 python webui.py --model_dir models/IndexTTS
 ```
 
-</font>

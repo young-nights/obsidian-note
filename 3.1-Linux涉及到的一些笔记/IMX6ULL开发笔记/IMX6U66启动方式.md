@@ -1,10 +1,7 @@
 
+# IMX6ULL启动方式
 
-# <font size=4>IMX6ULL启动方式</font>
-
-## <font size=3>一、设置IMX6ULL的Cortex-A处理器模式</font>
-
-<font size=2>
+## 一、设置IMX6ULL的Cortex-A处理器模式
 
 Cortex-A7（也就是 i.MX6ULL 所用的内核）属于 ARMv7-A 架构，它拥有9种处理器模式。
 
@@ -48,10 +45,7 @@ ARM 架构提供了18个寄存器，Cortex-A7 有 9 种运行模式，每一种�
 | 28    | T            | Thumb 状态位                                          | [J:T] = [0:0] (ARM)，[0:1] (Thumb)，[1:1] (ThumbEE)，[1:0] (Jazelle)     |
 | 27    | M[4:0]       | 处理器模式控制位                                      | 详见9种处理器模式                                                    |
 
-</font>
-## <font size=3>二、设置IMX6ULL的Cortex-A的启动方式</font>
-
-<font size=2>
+## 二、设置IMX6ULL的Cortex-A的启动方式
 
 i.MX6ULL（以及整个 i.MX6 系列）处理器上电后的启动模式（Boot Mode） 由两个引脚 BOOT_MODE[1:0] 决定，一共有 4 种模式，但实际开发中最常用的是前两种。
 
@@ -61,4 +55,3 @@ i.MX6ULL（以及整个 i.MX6 系列）处理器上电后的启动模式（Boot 
 | 0          | 1          | Serial Downloader | 进入串口下载模式（USB OTG 或 UART），等待 PC 端工具（如 imx_usb_loader、UUU、mfgtools）下载程序到 RAM 或直接烧写 | 开发、调试、烧录eMMC/NAND、救砖 |
 | 1          | 0          | Internal Boot     | 最常用的正常启动模式，按照芯片eFuse + BOOT_CFG引脚 决定的外设启动（如SD卡、eMMC、NAND、QSPI NOR等）              | 开发板、产品开发、最终量产      |
 | 1          | 1          | 保留（Reserved）  | 官方保留，某些芯片公司可能有特殊功能，一般不要使用                                                               | 基本不用                        |
-</font>

@@ -1,10 +1,7 @@
 
+# Ubuntu初始软件配置与安装
 
-# <font size=4>Ubuntu初始软件配置与安装</font>
-
-## <font size=3>一、软件安装 & 环境配置</font>
-
-<font size=2>
+## 一、软件安装 & 环境配置
 
 [Ubuntu-Server-ESP32开发环境搭建](Ubuntu-Server-ESP32开发环境搭建.md)
 [Ubuntu-Server-Git环境搭建](Ubuntu-Server-Git环境搭建.md)
@@ -13,24 +10,16 @@
 
 ---
 
-</font>
-
-## <font size=3>二、网络设置</font>
-
-<font size=2>
+## 二、网络设置
 
 > [!info]
 > ℹ️ 为了方便在 Windows 系统种使用 MobaXTerm 对 Linux-server 进行运维管理，需要设置一下 Ubuntu的静态IP地址，以方便每次进行远程连接。
 
-</font>
-
-### <font size=2>使用Netplan进行IP地址设置</font>
-
-<font size=2>
+### 使用Netplan进行IP地址设置
 
 ```bash
 
-# <font size=4>确定网络接口名称</font>
+# 确定网络接口名称
 
 ip a
 ```
@@ -38,11 +27,11 @@ ip a
 
 ```bash
 
-# <font size=4>备份原配置</font>
+# 备份原配置
 
 sudo cp /etc/netplan/00-installer-config.yaml /etc/netplan/00-installer-config.yaml.backup
 
-# <font size=4>编辑配置文件</font>
+# 编辑配置文件
 
 sudo nano /etc/netplan/00-installer-config.yaml
 ```
@@ -50,15 +39,15 @@ sudo nano /etc/netplan/00-installer-config.yaml
 
 ```bash
 
-# <font size=4>生成配置</font>
+# 生成配置
 
 sudo netplan generate  
 
-# <font size=4>测试配置（按Enter确认）</font>
+# 测试配置（按Enter确认）
 
 sudo netplan try       
 
-# <font size=4>或直接应用</font>
+# 或直接应用
 
 sudo netplan apply
 ```
@@ -66,24 +55,20 @@ sudo netplan apply
 
 ```bash
 
-# <font size=4>查看IP地址</font>
+# 查看IP地址
 
 ip a
 
-# <font size=4>测试网络连接</font>
+# 测试网络连接
 
 ping -c 4 8.8.8.8
 
-# <font size=4>查看路由</font>
+# 查看路由
 
 ip route show
 ```
 
-</font>
-
-### <font size=2>DNS配置</font>
-
-<font size=2>
+### DNS配置
 
 > [!info]
 > ℹ️ 在更新以及下载工具链时， Ubuntu 系统无法解析域名，导致更新失败。
@@ -94,13 +79,13 @@ ip route show
 
 ```bash
 
-# <font size=4>测试 IP 连通性</font>
+# 测试 IP 连通性
 
 ping -c 4 8.8.8.8
 
-# <font size=4>如果能通，说明网络没问题，问题在 DNS</font>
+# 如果能通，说明网络没问题，问题在 DNS
 
-# <font size=4>如果超时，说明网络本身未连接（检查网线/Wi-Fi、路由器）</font>
+# 如果超时，说明网络本身未连接（检查网线/Wi-Fi、路由器）
 
 ```
 
@@ -131,19 +116,19 @@ Current DNS Server:  # <- 这里可能是空的！
 
 ```bash
 
-# <font size=4>编辑配置文件</font>
+# 编辑配置文件
 
 sudo nano /etc/systemd/resolved.conf
 
-# <font size=4>取消注释并修改为公共 DNS：</font>
+# 取消注释并修改为公共 DNS：
 
 DNS=8.8.8.8 8.8.4.4 1.1.1.1  # Google + Cloudflare DNS
 
-# <font size=4>或阿里云的：</font>
+# 或阿里云的：
 
-# <font size=4>DNS=223.5.5.5 223.6.6.6</font>
+# DNS=223.5.5.5 223.6.6.6
 
-# <font size=4>重启服务</font>
+# 重启服务
 
 sudo systemctl restart systemd-resolved
 sudo systemctl enable systemd-resolved
@@ -153,56 +138,52 @@ sudo systemctl enable systemd-resolved
 
 ```bash
 
-# <font size=4>测试解析</font>
+# 测试解析
 
 nslookup cn.archive.ubuntu.com
 
-# <font size=4>或</font>
+# 或
 
 dig cn.archive.ubuntu.com
 
-# <font size=4>成功应返回 IP 地址（如 91.189.91.83）</font>
+# 成功应返回 IP 地址（如 91.189.91.83）
 
 ```
 
 5.重新尝试更新
 
-</font>
-
-### <font size=2>更换镜像源</font>
-
-<font size=2>
+### 更换镜像源
 
 设置全局镜像源
 
 ```bash
 
-# <font size=4>1. 备份源文件</font>
+# 1. 备份源文件
 
 sudo cp /etc/apt/sources.list /etc/apt/sources.list.bak
 
-# <font size=4>2. 编辑 sources.list（用 nano 或 vim）</font>
+# 2. 编辑 sources.list（用 nano 或 vim）
 
 sudo nano /etc/apt/sources.list
 
-# <font size=4>3. 把所有 cn.archive.ubuntu.com 替换为清华大学镜像</font>
+# 3. 把所有 cn.archive.ubuntu.com 替换为清华大学镜像
 
 deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ focal main restricted universe multiverse
 deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ focal-updates main restricted universe multiverse
 deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ focal-backports main restricted universe multiverse
 deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ focal-security main restricted universe multiverse
 
-# <font size=4>其他可选中国镜像：</font>
+# 其他可选中国镜像：
 
-# <font size=4>阿里云：mirrors.aliyun.com/ubuntu/</font>
+# 阿里云：mirrors.aliyun.com/ubuntu/
 
-# <font size=4>网易：mirrors.163.com/ubuntu/</font>
+# 网易：mirrors.163.com/ubuntu/
 
-# <font size=4>中科大：mirrors.ustc.edu.cn/ubuntu/</font>
+# 中科大：mirrors.ustc.edu.cn/ubuntu/
 
-# <font size=4>Ubuntu官方：http://cn.archive.ubuntu.com/ubuntu </font>
+# Ubuntu官方：http://cn.archive.ubuntu.com/ubuntu 
 
-# <font size=4>4. 检查网络</font>
+# 4. 检查网络
 
 ping mirrors.tuna.tsinghua.edu.cn
 
@@ -212,33 +193,28 @@ ping mirrors.tuna.tsinghua.edu.cn
 
 ---
 
-</font>
+## 三、个性化配置
 
-## <font size=3>三、个性化配置</font>
-
-### <font size=2>终端颜色配置</font>
-
-<font size=2>
+### 终端颜色配置
 
 ```bash
 
-# <font size=4>生成默认颜色配置：</font>
+# 生成默认颜色配置：
 
 						dircolors -p > ~/.dircolors
 
-# <font size=4>编辑颜色规则： </font>
+# 编辑颜色规则： 
 
 						nano ~/.dircolors
 
-# <font size=4>找到DIR条目并修改：</font>
+# 找到DIR条目并修改：
 
 						DIR 01;36  # 目录颜色：粗体 + 青色
 
-# <font size=4>加载配置到 ~/.bashrc：</font>
+# 加载配置到 ~/.bashrc：
 
 						echo 'eval "$(dircolors ~/.dircolors)"' >> ~/.bashrc
 						source ~/.bashrc
 
 ```
 
-</font>

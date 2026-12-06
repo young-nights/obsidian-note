@@ -1,5 +1,4 @@
 
-
 ```bash
 1.安装工具链
 sudo apt-get install git wget flex bison gperf python3-pip python3-venv cmake ninja-build ccache libffi-dev libssl-dev dfu-util libusb-1.0-0 net-tools
@@ -46,24 +45,22 @@ ESP32环境配置idf.py的环境变量配置方法（永久有效）
 
 ---
 
-## <font size=3>创建ESP32开发环境的Docker镜像</font>
+## 创建ESP32开发环境的Docker镜像
 
-### <font size=2>1. Dockerfile 的编写</font>
+### 1. Dockerfile 的编写
 
-<font size=2>
-
-<font size= >遇到的问题：当步骤5-6中最后不加 --force 时，docker build 会构建失败，原因是使用的 jihu-mirror 镜像站中的子模块内容与 github 中的版本不一致导致的
+遇到的问题：当步骤5-6中最后不加 --force 时，docker build 会构建失败，原因是使用的 jihu-mirror 镜像站中的子模块内容与 github 中的版本不一致导致的
 解决的方法：在整个 submodule update 前加 --force
 
 ```bash
 
 FROM ubuntu:24.04
 
-# <font size=4>避免交互式提示</font>
+# 避免交互式提示
 
 ENV DEBIAN_FRONTEND=noninteractive
 
-# <font size=4>Install dependencies</font>
+# Install dependencies
 
 RUN apt-get update && apt-get install -y \
     sudo \
@@ -73,11 +70,11 @@ RUN apt-get update && apt-get install -y \
     libffi-dev libssl-dev dfu-util libusb-1.0-0 net-tools \
     && rm -rf /var/lib/apt/lists/*
 
-# <font size=4>关键修复：删除预装的 ubuntu 用户和组（释放 1000:1000）</font>
+# 关键修复：删除预装的 ubuntu 用户和组（释放 1000:1000）
 
 RUN userdel -r ubuntu || true
 
-# <font size=4>创建与主机匹配的普通用户（假设主机 uid/gid=1000，你可以改成你的实际 id -u / id -g）</font>
+# 创建与主机匹配的普通用户（假设主机 uid/gid=1000，你可以改成你的实际 id -u / id -g）
 
 ARG USERNAME=espuser
 ARG USER_UID=1000
@@ -90,69 +87,65 @@ RUN groupadd --gid $USER_GID $USERNAME \
     && echo $USERNAME ALL=\(root\) NOPASSWD:ALL > /etc/sudoers.d/$USERNAME \
     && chmod 0440 /etc/sudoers.d/$USERNAME
 
-# <font size=4>创建工作目录（这个工作目录是在容器内部的）</font>
+# 创建工作目录（这个工作目录是在容器内部的）
 
 WORKDIR /esp32
 
-# <font size=4>步骤3-4: 克隆 esp-gitee-tools 并切换极狐镜像</font>
+# 步骤3-4: 克隆 esp-gitee-tools 并切换极狐镜像
 
 RUN git clone https://gitee.com/EspressifSystems/esp-gitee-tools.git \
     && cd esp-gitee-tools \
     && ./jihu-mirror.sh set
 
-# <font size=4>步骤5-6: 克隆 ESP-IDF v5.2（使用 --recursive）</font>
+# 步骤5-6: 克隆 ESP-IDF v5.2（使用 --recursive）
 
 RUN git clone --recursive https://github.com/espressif/esp-idf.git \
     && cd esp-idf \
     && git checkout v5.2 \
     && git submodule update --init --recursive --force
 
-# <font size=4>步骤7: 更换 pip 为阿里云源</font>
+# 步骤7: 更换 pip 为阿里云源
 
 RUN pip config set global.index-url http://mirrors.aliyun.com/pypi/simple \
     && pip config set global.trusted-host mirrors.aliyun.com
 
 ENV IDF_GITHUB_ASSETS="dl.espressif.cn/github_assets"
 
-# <font size=4>步骤8: 安装 ESP-IDF 工具链（只针对 esp32，加速下载）</font>
+# 步骤8: 安装 ESP-IDF 工具链（只针对 esp32，加速下载）
 
 RUN cd esp-idf && ./install.sh esp32  
 
-# <font size=4>自动激活环境 + 欢迎消息（对普通用户）</font>
+# 自动激活环境 + 欢迎消息（对普通用户）
 
 RUN echo ". /esp32/esp-idf/export.sh" >> /home/$USERNAME/.bashrc \
     && echo "echo 'ESP-IDF v5.2 environment auto-activated!'" >> /home/$USERNAME/.bashrc \
     && echo "echo 'Use sudo if you need to install extra packages.'" >> /home/$USERNAME/.bashrc
 
-# <font size=4>切换到普通用户（运行时默认）</font>
+# 切换到普通用户（运行时默认）
 
 USER $USERNAME
 
-# <font size=4>默认进入交互式 shell</font>
+# 默认进入交互式 shell
 
 CMD ["/bin/bash"]
 
 ```
 
-</font>
-
-### <font size=2>2. images的构建 </font>
-
-<font size=2>
+### 2. images的构建
 
 Docker 构建镜像时，需要知道 Dockerfile 在哪里，以及 构建上下文（context） 是什么目录。  
 
 ```bash
 
-# <font size=4>正确的用法</font>
+# 正确的用法
 
 docker build [选项] -t 镜像名:标签  路径
 
-# <font size=4>其中的 路径 必须明确指定，通常是：</font>
+# 其中的 路径 必须明确指定，通常是：
 
-# <font size=4> . 表示当前目录（最常用）</font>
+#  . 表示当前目录（最常用）
 
-# <font size=4> 或者具体路径，如 /home/user/esp32/docker</font>
+#  或者具体路径，如 /home/user/esp32/docker
 
 ```
 现在在 ~/esp32/docker 目录下，正确执行：
@@ -161,11 +154,7 @@ docker build [选项] -t 镜像名:标签  路径
 docker build -t nights-esp32-idf:v5.2 .
 ```
 
-</font>
-
-### <font size=2>3. esp32-docker的使用</font>
-
-<font size=2>
+### 3. esp32-docker的使用
 
 在构建容器镜像时，在 Dickerfile 中设置了 esp32 工作空间，这里说明一下。
 
@@ -196,7 +185,7 @@ docker build -t nights-esp32-idf:v5.2 .
 
 ```bash
 
-# <font size=4>创建的这个目录下的所有内容都会同步到容器里，容器退出后代码也不会丢失</font>
+# 创建的这个目录下的所有内容都会同步到容器里，容器退出后代码也不会丢失
 
 mkdir -p ~/esp32/item
 cd ~/esp32/item
@@ -207,7 +196,7 @@ cd ~/esp32/item
 
 ```bash
 
-# <font size=4>容器采用root级别开启</font>
+# 容器采用root级别开启
 
 docker run -it --rm --device=/dev/ttyACM0 -v ~/esp32/item:/esp32/item nights-esp32-idf:v5.2
 ```
@@ -261,7 +250,7 @@ docker run -it --rm \
 
 ```bash
 
-# <font size=4>启动 ESP32 开发容器（推荐命令）</font>
+# 启动 ESP32 开发容器（推荐命令）
 
 docker run -it --rm \
     --user $(id -u):$(id -g) \
@@ -270,29 +259,29 @@ docker run -it --rm \
     -v ~/esp32/item/:/esp32/item/ \
     nights-esp32-idf:v5.2
 
-# <font size=4>合成一行就是</font>
+# 合成一行就是
 
 docker run -it --rm --user $(id -u):$(id -g) --group-add 20 --device=/dev/ttyACM0 -v ~/esp32/item:/esp32/item nights-esp32-idf:v5.2
 
-# <font size=4>参数详细说明：</font>
+# 参数详细说明：
 
-# <font size=4>-it                       交互式终端 + 分配伪终端（必须有，否则无法正常输入命令/看到输出）</font>
+# -it                       交互式终端 + 分配伪终端（必须有，否则无法正常输入命令/看到输出）
 
-# <font size=4>--rm                      容器退出后自动删除（保持主机干净，不留临时容器）</font>
+# --rm                      容器退出后自动删除（保持主机干净，不留临时容器）
 
-# <font size=4>--user $(id -u):$(id -g)  让容器内进程使用主机用户的权限（非常重要！防止 sdkconfig 等文件变成 root 拥有，导致主机无法保存）</font>
+# --user $(id -u):$(id -g)  让容器内进程使用主机用户的权限（非常重要！防止 sdkconfig 等文件变成 root 拥有，导致主机无法保存）
 
-# <font size=4>--device=...              必须传递串口，否则无法 flash/monitor（用 ls /dev/tty* 查看实际设备名，通常为 ttyACM0 或 ttyUSB0）</font>
+# --device=...              必须传递串口，否则无法 flash/monitor（用 ls /dev/tty* 查看实际设备名，通常为 ttyACM0 或 ttyUSB0）
 
-# <font size=4>-v 主机路径:容器路径        实现主机与容器文件共享（项目代码、sdkconfig、build 目录等都会同步）</font>
+# -v 主机路径:容器路径        实现主机与容器文件共享（项目代码、sdkconfig、build 目录等都会同步）
 
-# <font size=4>常见调整示例：</font>
+# 常见调整示例：
 
-# <font size=4>如果串口是 ttyUSB1：   --device=/dev/ttyUSB1</font>
+# 如果串口是 ttyUSB1：   --device=/dev/ttyUSB1
 
-# <font size=4>如果想挂载整个 item 目录下的子项目：  -v ~/esp32/item:/project （推荐，容器内直接 cd /project）</font>
+# 如果想挂载整个 item 目录下的子项目：  -v ~/esp32/item:/project （推荐，容器内直接 cd /project）
 
-# <font size=4>如果需要 root 权限操作（临时）：去掉 --user 参数</font>
+# 如果需要 root 权限操作（临时）：去掉 --user 参数
 
 ```
 
@@ -300,47 +289,39 @@ docker run -it --rm --user $(id -u):$(id -g) --group-add 20 --device=/dev/ttyACM
 
 ```bash
 
-# <font size=4>进入你的项目（以 hello_world 为例）</font>
+# 进入你的项目（以 hello_world 为例）
 
 cd hello_world
 
-# <font size=4>配置（第一次建议做一次）</font>
+# 配置（第一次建议做一次）
 
 idf.py menuconfig
 
-# <font size=4>编译</font>
+# 编译
 
 idf.py build
 
-# <font size=4>烧录（确保开发板已连接）</font>
+# 烧录（确保开发板已连接）
 
 idf.py -p /dev/ttyACM0 flash
 
-# <font size=4>监控串口输出（查看打印信息）</font>
+# 监控串口输出（查看打印信息）
 
 idf.py -p /dev/ttyACM0 monitor
 
-# <font size=4>监控时用 Ctrl + ] 退出（注意不是 Ctrl+C）</font>
+# 监控时用 Ctrl + ] 退出（注意不是 Ctrl+C）
 
 ```
 
-</font>
+## 上传ESP32的Docker镜像到DockerHub
 
-## <font size=3>上传ESP32的Docker镜像到DockerHub</font>
-
-### <font size=2>1. 登录Docker Hub</font>
-
-<font size=2>
+### 1. 登录Docker Hub
 
 - 打开浏览器访问 https://hub.docker.com/
 - 如果没有账号，点击 Sign Up 注册（用邮箱或 GitHub 登录）
 - 注册/登录后，记下你的 Docker ID（通常是你注册的用户名）
 
-</font>
-
-### <font size=2>2. 在 Docker Hub 创建仓库</font>
-
-<font size=2>
+### 2. 在 Docker Hub 创建仓库
 
 - 登录后，点击右上角 Create Repository（或左侧菜单 Repositories → Create）
 - epository name：填一个名字，例如 esp32-image（建议用小写、连字符）
@@ -352,36 +333,28 @@ docker tag <local-image> <your-username>/esp32-image:latest
 docker push <your-username>/esp32-image:latest
 ```
 
-</font>
-
-### <font size=2>3. 在本地登录 Docker Hub (Ubuntu主机执行)</font>
-
-<font size=2>
+### 3. 在本地登录 Docker Hub (Ubuntu主机执行)
 
 ```bash
 docker login
 
-# <font size=4>输入你的 Docker ID（用户名）和 密码（或个人访问令牌，如果启用了 2FA）</font>
+# 输入你的 Docker ID（用户名）和 密码（或个人访问令牌，如果启用了 2FA）
 
-# <font size=4>成功后显示：Login Succeeded</font>
+# 成功后显示：Login Succeeded
 
 ```
 
-</font>
-
-### <font size=2>4. 为镜像打标签（Tag）</font>
-
-<font size=2>
+### 4. 为镜像打标签（Tag）
 
 假设本地镜像是 nights-esp32-idf:v5.2，需要改成 Docker Hub 格式：`<你的用户名>/<仓库名>:<标签>`
 
 ```bash
 
-# <font size=4>示例：假设你的 Docker ID 是 nights，仓库名是 esp32-idf-dev</font>
+# 示例：假设你的 Docker ID 是 nights，仓库名是 esp32-idf-dev
 
 docker tag nights-esp32-idf:v5.2 nights/esp32-idf-dev:v5.2
 
-# <font size=4>同时打一个 latest 标签（可选，但常用）</font>
+# 同时打一个 latest 标签（可选，但常用）
 
 docker tag nights-esp32-idf:v5.2 nights/esp32-idf-dev:latest
 ```
@@ -393,19 +366,15 @@ nights/esp32-idf-dev        v5.2      abc123def      5 minutes ago  1.2GB
 nights-esp32-idf            v5.2      abc123def      10 minutes ago 1.2GB
 ```
 
-</font>
-
-### <font size=2>5. 上传镜像（Push）</font>
-
-<font size=2>
+### 5. 上传镜像（Push）
 
 ```bash
 
-# <font size=4>推送特定版本</font>
+# 推送特定版本
 
 docker push nights/esp32-idf-dev:v5.2
 
-# <font size=4>同时推送 latest（如果打了）</font>
+# 同时推送 latest（如果打了）
 
 docker push nights/esp32-idf-dev:latest
 ```
@@ -413,11 +382,6 @@ docker push nights/esp32-idf-dev:latest
 - 推送过程会显示进度条（可能几分钟到十几分钟，取决于镜像大小和网络）
 - 成功后显示类似：`latest: digest: sha256:abc... size: 1234`
 
-</font>
-
-### <font size=2>6. 验证上传</font>
-
-<font size=2>
+### 6. 验证上传
 
 回到浏览器 Docker Hub 页面，刷新仓库，如果看到Tags列表中有V5.2就代表成功了。
-</font>

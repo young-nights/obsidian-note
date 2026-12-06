@@ -4,65 +4,43 @@ tags:
 created: 2026-04-02 18:19:00
 updated: 2026-09-20 10:38
 ---
-# <font size=4>Windows + WSL + Ubuntu + OpenClaw 本地部署
+# Windows + WSL + Ubuntu + OpenClaw 本地部署
 
 > [!info] 版本说明
 > 本文档基于 **OpenClaw 2026.9.4 (3a9d69d)** + **Ubuntu 26.04** 编写，适用于 2026.9.x 系列版本。
 > 环境：WSL2 (Linux 6.18.33.2-microsoft-standard) + Node.js v24.21.0
 > 安装前请确认最新版本：`openclaw --version`
 
-## <font size=3>简要概述
-
-<font size=2>
+## 简要概述
 
 > [!info] 部署思路
 > OpenClaw 的核心卖点就是"能够操作电脑文件、跑命令、整理资料",所以它设计上就是要访问文件的。但是如果让 OpenClaw 直接部署在宿主机(使用者常用的 Windows 环境)中,存在很高的安全风险,因此需要通过 WSL 进行隔离部署。
 
 架构概览
 
-</font>
+## 部署前准备
 
-## <font size=3>部署前准备
+### step1: 安装 WSL 与系统依赖
 
-### <font size=2>step1: 安装 WSL 与系统依赖
-
-<font size=2>
-
-</font>
-
-### <font size=2>step2: 安装 OpenClaw CLI
-
-<font size=2>
+### step2: 安装 OpenClaw CLI
 
 > [!tip] 💡 安装后首次配置
 > 安装完成后建议运行 openclaw onboard 进入交互式向导，自动完成基础配置。
 > 向导会引导你设置 provider API key、channel 等核心项。
 
-</font>
+### step3: 验证网关状态
 
-### <font size=2>step3: 验证网关状态
+## 修改环境配置
 
-<font size=2>
+### 挂载 Windows 的路径
 
-</font>
-
-## <font size=3>修改环境配置
-
-### <font size=2>挂载 Windows 的路径
-
-#### <font size=2>step1: 修改 wsl.conf 文件
-
-<font size=2>
+#### step1: 修改 wsl.conf 文件
 
 > [!caution] 🔥 注意
 > default=whites 需要替换为你自己 WSL 中的实际用户名。可通过 whoami 命令查看。
 > 修改后需重启 WSL 生效：wsl --shutdown 然后重新打开。
 
-</font>
-
-#### <font size=2>step2: 配置 openclaw.json
-
-<font size=2>
+#### step2: 配置 openclaw.json
 
 > [!tip] 💡 配置文件位置
 > ~/.openclaw/openclaw.json
@@ -127,11 +105,7 @@ updated: 2026-09-20 10:38
 > token、appSecret、botToken、apiKey 等敏感字段请替换为自己的值，不要直接使用示例中的占位符。
 > 也不要将包含真实密钥的配置文件提交到 Git 仓库。
 
-</font>
-
 #### 2.6 插件与 Hooks (plugins + hooks)
-
-<font size=2>
 
 > [!info] 配置模块说明（2026.9.4）
 > - plugins: 各供应商插件（anthropic、codex、xiaomi、feishu），通过 `plugins.entries` 管理
@@ -139,11 +113,7 @@ updated: 2026-09-20 10:38
 > - meta: `meta.migrations.modelPolicyAllowlist: true` 记录模型策略迁移状态；`meta.lastTouchedVersion` 记录最后修改版本
 > - commands: `commands.ownerAllowFrom` 指定允许执行管理命令的飞书用户 ID 列表
 
-</font>
-
 #### 2.7 Session 与路由配置
-
-<font size=2>
 
 2026.9.4 的 Session 和路由相关配置：
 
@@ -151,11 +121,7 @@ updated: 2026-09-20 10:38
 - `talk.agentId`: 默认对话 Agent，当前为 `main`
 - `commands.ownerAllowFrom`: Owner 命令白名单，限定飞书用户 ou_... 可执行管理命令
 
-</font>
-
 #### 2.8 记忆与向量检索 (memory)
-
-<font size=2>
 
 2026.9.4 新增 `memory.search` 配置模块，支持 embedding 向量语义检索：
 
@@ -165,19 +131,14 @@ updated: 2026-09-20 10:38
 
 配套的 `hooks.internal.entries.session-memory: { "enabled": true }` 确保每次会话自动加载记忆上下文。
 
-</font>
-
 ---
 
-## <font size=3>安装辅助工具
+## 安装辅助工具
 
-### <font size=2>ClawMetry（可选）
-
-<font size=2>
+### ClawMetry（可选）
 
 > [!tip] 💡 可选组件
 > ClawMetry 是专为 OpenClaw 设计的开源实时监控面板，按需安装。
-
 
 区别于 Windows Docker Desktop+WSL+Ubuntu本地部署.md 描述的配置方法，由于不是在 Docker 中进行的部署，执行 pip install clawmetry 会报错，Python 环境被系统标记为 externally-managed-environment（PEP 668 保护机制），不允许直接用 pip 修改系统 Python。
 
@@ -185,11 +146,7 @@ updated: 2026-09-20 10:38
 
 解决办法: 使用 pipx 代替 pip，它会为每个工具创建独立的虚拟环境。
 
-</font>
-
-### <font size=2>Karpathy LLM 知识库
-
-<font size=2>
+### Karpathy LLM 知识库
 
 Karpathy LLM Skill（也常称为 Karpathy LLM Wiki 或 Karpathy-style LLM Knowledge Base）并不是一个单一的软件包，而是一个模式（pattern）+ 可安装的 Agent Skill。它的核心想法是：让 LLM（尤其是 Claude Code、Cursor、OpenClaw 等）自动把你的原始资料（文章、论文、图片等）编译成一个结构化的 Markdown Wiki（知识库），并持续维护、链接、更新它。人类只负责扔原始资料和提问，LLM 负责整理和合成知识。
 
@@ -199,11 +156,7 @@ Skill 配置
 
 知识库目录是纯 Markdown 文件，而 OpenClaw 需要通过 Skill 来知道如何使用和管理它们。
 
-</font>
-
-### <font size=2>OpenSpace（可选）
-
-<font size=2>
+### OpenSpace（可选）
 
 > [!tip] 💡 可选组件
 > OpenSpace 是 OpenClaw 的全栈自主任务执行引擎，按需安装。通过 MCP Server 接入，支持编码、DevOps、Web 搜索、桌面自动化等能力，内置技能库可自动进化。
@@ -228,11 +181,7 @@ OpenSpace 提供了几个强大工具，例如：
 
 启动前后端（自动脚本）
 
-</font>
-
-### <font size=2>OpenSpace MCP 自启动配置（SSE 模式 + systemd）
-
-<font size=2>
+### OpenSpace MCP 自启动配置（SSE 模式 + systemd）
 
 > [!info] 背景说明
 > 默认的 command: "openspace-mcp" 使用 stdio 模式，每次调用时启动进程，存在超时和冷启动问题。
@@ -270,11 +219,7 @@ step4: 验证
 > - OpenClaw hook 中的 openspace-autostart 应设置为 enabled: false（已由 systemd 管理）
 > - ExecStart 路径需指向实际安装位置，可通过 which openspace-mcp 确认
 
-</font>
-
-### <font size=2>Obsidian
-
-<font size=2>
+### Obsidian
 
 Obsidian 作为本地 Markdown 知识库编辑器，配合 OpenClaw 使用。
 
@@ -282,11 +227,7 @@ Obsidian 作为本地 Markdown 知识库编辑器，配合 OpenClaw 使用。
 - 安装：在 Windows 侧安装 Obsidian 客户端，打开 WSL 挂载的目录（如 \\wsl$\Ubuntu-22.04\home\whites\Knowledge-LLM-Wiki\）
 - 与 WSL 的交互：通过 /mnt/i/ 等挂载路径，OpenClaw Agent 可直接读写 Obsidian Vault 中的文件
 
-</font>
-
-### <font size=2>Claude Code + 小米 API 本地代理
-
-<font size=2>
+### Claude Code + 小米 API 本地代理
 
 Claude Code 是 Anthropic 官方终端编程智能体，通过本地 Node.js 代理路由到小米 API，可免去 Anthropic 账号登录。
 
@@ -348,11 +289,7 @@ claude --print "your question"             # 单次调用
 > - 代理需使用 `bash start.sh` 启动（会加载 `.env` 中的 Key），直接 `node server.js` 会导致 Key 缺失
 > - Anthropic→OpenAI 格式转换包括：messages 结构映射、system prompt 处理、SSE 流式响应转换
 
-</font>
-
-### <font size=2>GitHub CLI (gh)
-
-<font size=2>
+### GitHub CLI (gh)
 
 GitHub CLI 用于 PR、Issue、CI 等 GitHub 操作，是 github 和 gh-issues Skill 的依赖工具。
 
@@ -401,11 +338,7 @@ gh auth status
 > - Token 权限要求：Fine-grained PAT 需勾选 Contents (R/W)、Metadata (R)、Pull requests (R/W)、Issues (R/W)
 > - SSH + Token 双认证：git 操作走 SSH，gh API 调用走 Token
 
-</font>
-
-### <font size=2>自定义 Skills
-
-<font size=2>
+### 自定义 Skills
 
 OpenClaw 自定义 Skills 放在 ~/.openclaw/workspace/skills/ 目录下，系统自动发现并加载。
 
@@ -431,21 +364,13 @@ OpenClaw 自定义 Skills 放在 ~/.openclaw/workspace/skills/ 目录下，系�
 > [!info] Skills 加载优先级
 > 自定义 Skills > 内置 Skills（npm 包内） > 飞书扩展 Skills。同名 Skill 自定义优先覆盖。
 
-</font>
+---
+
+## 常用运维命令速查
 
 ---
 
-## <font size=3>常用运维命令速查
-
-<font size=2>
-
-</font>
-
----
-
-## <font size=3>版本兼容性说明（2026.4.x → 2026.9.x）
-
-<font size=2>
+## 版本兼容性说明（2026.4.x → 2026.9.x）
 
 | 特性                              | 2026.4.x | 2026.9.4 | 说明                                     |
 | --------------------------------- | -------- | -------- | ---------------------------------------- |
@@ -472,17 +397,12 @@ OpenClaw 自定义 Skills 放在 ~/.openclaw/workspace/skills/ 目录下，系�
 > 多 Agent 注册：`openclaw agents add <name> --workspace <dir> --non-interactive --model <model>`
 > 配置文件结构向下兼容，旧配置通常无需修改即可运行。
 
-</font>
-
 ---
 
-## <font size=3>变更记录
-
-<font size=2>
+## 变更记录
 
 | 版本     | 日期       | 主要改动点                                                             |
 | -------- | ---------- | ---------------------------------------------------------------------- |
 | 2026.4.22 | 2026-05-16 | 初始版本，基于 OpenClaw 2026.4.22 + Ubuntu 24.04.4 LTS                |
 | 2026.9.4  | 2026-09-20 | 更新至 OpenClaw 2026.9.4 + Ubuntu 26.04；新增多 Agent 架构说明；更新模型供应商为 xiaomi 双 provider；Claude Code 章节改为小米 API 本地代理方案；GitHub CLI 补充 SSH+Token 双认证；更新 Skills 列表；新增版本兼容性对比 |
 
-</font>

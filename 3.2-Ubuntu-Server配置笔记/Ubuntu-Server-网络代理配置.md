@@ -1,10 +1,7 @@
 
+## Ubuntu-Server-网络代理配置
 
-## <font size=3>Ubuntu-Server-网络代理配置</font>
-
-### <font size=2>一、下载Clash.Meta核心文件</font>
-
-<font size=2>
+### 一、下载Clash.Meta核心文件
 
 [Github下载地址](https://github.com/MetaCubeX/mihomo/releases?referrer=grok.com)
 ```bash
@@ -17,7 +14,7 @@
 
 ```bash
 
-# <font size=4>创建一个文件夹用于存放 mihomo 文件</font>
+# 创建一个文件夹用于存放 mihomo 文件
 
 mkdir -p ~/mihomo
 ```
@@ -28,15 +25,15 @@ mkdir -p ~/mihomo
 
 ```bash
 
-# <font size=4>解压（会得到 mihomo 可执行文件）</font>
+# 解压（会得到 mihomo 可执行文件）
 
 gunzip mihomo-linux-amd64-v1.19.17.gz
 
-# <font size=4>重命名（推荐，便于后续使用）</font>
+# 重命名（推荐，便于后续使用）
 
 mv mihomo-linux-amd64-v1.19.17 mihomo
 
-# <font size=4>赋予执行权限</font>
+# 赋予执行权限
 
 chmod +x mihomo
 ```
@@ -73,7 +70,7 @@ chmod +x mihomo
 
 ```bash
 
-# <font size=4>基本设置</font>
+# 基本设置
 
 mixed-port: 7892               # HTTP/SOCKS 混合代理端口（系统/Docker 可设置这个代理）
 
@@ -87,7 +84,7 @@ external-controller: 0.0.0.0:9090  # REST API 端口，用于 dashboard 或外�
 
 secret: ""                     # API 密码（空=无密码，生产环境建议设强密码）
 
-# <font size=4>动态订阅提供者（自动拉取和更新节点列表）</font>
+# 动态订阅提供者（自动拉取和更新节点列表）
 
 proxy-providers:
   my-sub:                      # 提供者名称（随便起）
@@ -111,7 +108,7 @@ proxy-providers:
 
       timeout: 5               # 超时秒数
 
-# <font size=4>节点分组（核心：自动选择组）</font>
+# 节点分组（核心：自动选择组）
 
 proxy-groups:
   - name: "AUTO"               # 自动选择组
@@ -139,7 +136,7 @@ proxy-groups:
 
       - DIRECT                 # 回退到直连
 
-# <font size=4>规则（流量分流：默认走 AUTO 自动组）</font>
+# 规则（流量分流：默认走 AUTO 自动组）
 
 rules:
   - DOMAIN-SUFFIX,google.com,AUTO  # 示例：Google 域名走自动节点
@@ -148,27 +145,27 @@ rules:
 
   - MATCH,AUTO                     # 所有其他流量默认走 AUTO（自动选节点）
 
-# <font size=4>TUN 模式（可选：全局代理所有流量，无需手动设代理）</font>
+# TUN 模式（可选：全局代理所有流量，无需手动设代理）
 #tun:
 
-# <font size=4> enable: true                   # 启用 TUN（需 root 或 cap 权限）</font>
+#  enable: true                   # 启用 TUN（需 root 或 cap 权限）
 
-# <font size=4> stack: system                  # 系统栈（gvisor 更兼容但慢）</font>
+#  stack: system                  # 系统栈（gvisor 更兼容但慢）
 
-# <font size=4> auto-route: true               # 自动设置路由表</font>
+#  auto-route: true               # 自动设置路由表
 
-# <font size=4> auto-detect-interface: true    # 自动检测网络接口</font>
+#  auto-detect-interface: true    # 自动检测网络接口
 
-# <font size=4> dns-hijack:                    # 劫持 DNS 防止泄漏</font>
+#  dns-hijack:                    # 劫持 DNS 防止泄漏
 
-# <font size=4>   - any:53</font>
+#    - any:53
 
-# <font size=4>DNS 设置（防污染，必需）</font>
+# DNS 设置（防污染，必需）
 
 dns:
   enable: true                   # 启用 DNS 服务器
 
-# <font size=4> listen: 0.0.0.0:53             # 监听端口（系统 DNS 可设为 127.0.0.1）</font>
+#  listen: 0.0.0.0:53             # 监听端口（系统 DNS 可设为 127.0.0.1）
 
   enhanced-mode: fake-ip         # 假 IP 模式（防泄漏）
 
@@ -191,15 +188,15 @@ dns:
 
 ```bash
 
-# <font size=4>前台，看日志</font>
+# 前台，看日志
 
 ./mihomo -d . -f config.yaml
 
-# <font size=4>看日志：应看到 "Start initial compatible provider my-sub"，然后拉取订阅、测试节点；</font>
+# 看日志：应看到 "Start initial compatible provider my-sub"，然后拉取订阅、测试节点；
 
-# <font size=4>如果有 WARN（如 subscription-userinfo），忽略（不影响）；</font>
+# 如果有 WARN（如 subscription-userinfo），忽略（不影响）；
 
-# <font size=4>Ctrl+C 停止；</font>
+# Ctrl+C 停止；
 
 ```
 
@@ -207,11 +204,11 @@ dns:
 
 ```bash
 
-# <font size=4>控制台输入指令</font>
+# 控制台输入指令
 
 sudo nano /etc/systemd/system/mihomo.service
 
-# <font size=4>编辑内容</font>
+# 编辑内容
 
 [Unit]
 Description=Mihomo Proxy Service
@@ -223,7 +220,7 @@ ExecStart=/home/nights/mihomo/mihomo -d /home/nights/mihomo -f config.yaml
 Restart=always
 RestartSec=5
 
-# <font size=4>User=nights            </font>
+# User=nights            
 
 WorkingDirectory=/home/nights/mihomo
 LimitNOFILE=65535
@@ -231,7 +228,7 @@ LimitNOFILE=65535
 [Install]
 WantedBy=multi-user.target
 
-# <font size=4>保存后，在控制台依次输入</font>
+# 保存后，在控制台依次输入
 
 sudo systemctl daemon-reload
 sudo systemctl enable mihomo
@@ -264,4 +261,3 @@ curl -v -4 https://www.google.com
 curl http://127.0.0.1:9090/proxies
 ```
 
-</font>

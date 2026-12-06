@@ -4,11 +4,9 @@ tags:
 created: 2026-04-02 18:19:00
 ---
 
-# <font size=4>Ubuntu Desktop 20.04.2 部署OpenClaw</font>
+# Ubuntu Desktop 20.04.2 部署OpenClaw
 
-## <font size=3>前置准备</font>
-
-<font size=2>
+## 前置准备
 
 ```bash
 
@@ -31,23 +29,14 @@ npm --version
 
 ```
 
-</font>
-
-## <font size=3>一键安装</font>
-
-<font size=2>
-
+## 一键安装
 
 ```bash
 # 推荐安装方式：一键脚本
 curl -fsSL https://openclaw.ai/install.sh | bash
 ```
 
-</font>
-
-## <font size=3>使用方法</font>
-
-<font size=2>
+## 使用方法
 
 ```bash
 # 1. 部署完成以后可以验证一下 openclaw 的状态
@@ -63,4 +52,3 @@ openclaw onboard
 openclaw dashboard
 ```
 
-</font>

@@ -4,21 +4,14 @@ tags:
 created: 2026-04-02 18:19:00
 ---
 
+# Windows Docker Desktop+WSL + Ubuntu + Openclaw 本地部署
 
-# <font size=4>Windows Docker Desktop+WSL + Ubuntu + Openclaw 本地部署</font>
-
-## <font size=3>简要概述</font>
-
-<font size=2>
+## 简要概述
 
 > [!info]
 > OpenClaw 的核心卖点就是"能够操作电脑文件、跑命令、整理资料"，所以它设计上就是要访问文件的。但是如果让 openclaw 直接部署在宿主机，也就是使用者常用的 Windows 环境中，存在很高的安全风险，因此需要把 openclaw 部署进行隔离。
 
-</font>
-
-## <font size=3>部署前准备</font>
-
-<font size=2>
+## 部署前准备
 
 > [!info]
 >
@@ -70,11 +63,7 @@ created: 2026-04-02 18:19:00
 >
 > ```
 
-</font>
-
-### <font size=2>Step1：克隆 OpenClaw 仓库</font>
-
-<font size=2>
+### Step1：克隆 OpenClaw 仓库
 
 1. 打开 PowerShell 或 命令提示符
 2. 克隆官方仓库 & 进入仓库目录
@@ -90,11 +79,7 @@ cd openclaw
 
 ```
 
-</font>
-
-### <font size=2>Step2：设置 Docker 脚本</font>
-
-<font size=2>
+### Step2：设置 Docker 脚本
 
 OpenClaw 提供了一个脚本 `docker-setup.sh` 来自动化构建和启动 Docker 环境。这会构建 gateway 镜像、运行 onboarding 向导，并通过 Docker Compose 启动服务。
 
@@ -194,20 +179,11 @@ OpenClaw 提供了一个脚本 `docker-setup.sh` 来自动化构建和启动 Doc
 >
 > ```
 
-</font>
-
-### <font size=2>Step3：启用官方 Sandbox 模式</font>
-
-<font size=2>
+### Step3：启用官方 Sandbox 模式
 
 Sandbox 模式使用 Docker 容器隔离代理工具（如 exec、read、write），防止 AI 操作影响主机。默认下，它不要求 gateway 完全在 Docker 中运行，但既然你选择 Docker 部署，它会无缝集成。
 
-</font>
-
-
-### <font size=2>Step4：挂载Windows下的盘符到openclaw</font>
-
-<font size=2>
+### Step4：挂载Windows下的盘符到openclaw
 
 在 docker-compose.yml 配置文件中添加相应的需要挂载的路径
 ```bash
@@ -226,14 +202,7 @@ volumes:
 
 ```
 
-</font>
-
-
-
-
-### <font size=2>Step5：网络绑定到localhost本地网络</font>
-
-<font size=2>
+### Step5：网络绑定到localhost本地网络
 
 ```bash
 # 修改docker-compose.yml文件
@@ -251,15 +220,9 @@ volumes:
 
 ```
 
-</font>
+## Agent状态监控的UI网页
 
-
-
-## <font size=3>Agent状态监控的UI网页</font>
-
-### <font size=2>ClawMetry</font>
-
-<font size=2>
+### ClawMetry
 
 ClawMetry 是专为 OpenClaw 设计的开源实时监控面板。
 
@@ -278,20 +241,11 @@ source ~/.bashrc
 clawmetry
 ```
 
-</font>
-
 ![step1](./images/openclaw-widnows-5.png)
 
+## 单openclaw，多agnet部署
 
-
-
-
-
-## <font size=3>单openclaw，多agnet部署</font>
-
-### <font size=2>部署新智能体</font>
-
-<font size=2>
+### 部署新智能体
 
 ```bash
 
@@ -306,11 +260,7 @@ openclaw agents add coder-agent
 
 ```
 
-</font>
-
-### <font size=2>删除子agent</font>
-
-<font size=2>
+### 删除子agent
 
 ```bash
 # 先列出所有 agent 确认名称/ID（比如你新建的是 coder-agent）
@@ -324,11 +274,7 @@ openclaw agents delete coder-agent --force
 
 ```
 
-</font>
-
-### <font size=2>查询子agent</font>
-
-<font size=2>
+### 查询子agent
 
 ```bash
 # 先列出所有 agent 和它们的模型配置（带 verbose 看细节）
@@ -341,12 +287,7 @@ openclaw models status                # 快捷看当前 gateway 连接的模型�
 
 ```
 
-</font>
-
-
-## <font size=3>打开 openclaw-control-center 面板</font>
-
-<font size=2>
+## 打开 openclaw-control-center 面板
 
 ```bash
 # 进入到源码所在路径
@@ -357,11 +298,7 @@ http://127.0.0.1:4320
 
 ```
 
-</font>
-
-## <font size=3>安装 Obsidian</font>
-
-<font size=2>
+## 安装 Obsidian
 
 ```bash
 # 1. 更新系统
@@ -386,14 +323,7 @@ obsidian
 ln -sfn .openclaw openclaw-visible
 ```
 
-</font>
-
-
-
-## <font size=3>Ollama & API 接口调用</font>
-
-<font size=2>
-
+## Ollama & API 接口调用
 
 ```bash 
 # 1. 检查 Ollama 服务是否启动
@@ -501,7 +431,6 @@ curl http://127.0.0.1:11434/api/tags
 
 ```
 
-
 **问题：**
 完成以上配置后，在Ubuntu环境中运行的 Ollama 被 openclaw 调用，但是出现 GPU 没有被使用（全部跑在CPU上）,37 层模型全部跑在 CPU 上，没有一层 offload 到显卡 RTX 4070 Ti.
 
@@ -529,7 +458,4 @@ export OLLAMA_GPU_OVERHEAD=1      # 预留一点显存，帮助 GPU 检测
 # 3. 启动 Ollama
 ollama serve &
 ```
-
-</font>
-
 
