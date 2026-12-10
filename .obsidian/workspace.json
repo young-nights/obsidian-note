@@ -11,10 +11,14 @@
             "id": "d263037d291d3c61",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "5.1-局域网服务器的搭建/用于上位机之间的数据交互：服务器配置.md",
+                "mode": "source",
+                "source": false
+              },
               "icon": "lucide-file",
-              "title": "新标签页"
+              "title": "用于上位机之间的数据交互：服务器配置"
             }
           }
         ]
@@ -120,6 +124,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
+                "file": "5.1-局域网服务器的搭建/用于上位机之间的数据交互：服务器配置.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -195,9 +200,9 @@
   "active": "d263037d291d3c61",
   "lastOpenFiles": [
     "5.1-局域网服务器的搭建/用于上位机之间的数据交互：客户端配置.md",
+    "5.1-局域网服务器的搭建/用于上位机之间的数据交互：服务器配置.md",
     "5.1-局域网服务器的搭建/用于上位机之间的数据交互：服务器配置 - 副本.md",
     "5.1-局域网服务器的搭建/用于上位机之间的数据交互.md",
-    "5.1-局域网服务器的搭建/用于上位机之间的数据交互：服务器配置.md",
     "QT 应用开发笔记/QT 的下载与安装.md",
     "1.1-Claude Code本地部署笔记/Claude Code 使用说明.md",
     "3.2-Ubuntu-Server配置笔记/Ubuntu-Server-Git环境搭建.md",
