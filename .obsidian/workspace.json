@@ -11,14 +11,10 @@
             "id": "d263037d291d3c61",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "5.1-局域网服务器的搭建/用于上位机之间的数据交互.md",
-                "mode": "preview",
-                "source": false
-              },
+              "type": "empty",
+              "state": {},
               "icon": "lucide-file",
-              "title": "用于上位机之间的数据交互"
+              "title": "新标签页"
             }
           }
         ]
@@ -124,7 +120,6 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "5.1-局域网服务器的搭建/用于上位机之间的数据交互.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -199,6 +194,10 @@
   },
   "active": "d263037d291d3c61",
   "lastOpenFiles": [
+    "5.1-局域网服务器的搭建/用于上位机之间的数据交互：客户端配置.md",
+    "5.1-局域网服务器的搭建/用于上位机之间的数据交互：服务器配置 - 副本.md",
+    "5.1-局域网服务器的搭建/用于上位机之间的数据交互.md",
+    "5.1-局域网服务器的搭建/用于上位机之间的数据交互：服务器配置.md",
     "QT 应用开发笔记/QT 的下载与安装.md",
     "1.1-Claude Code本地部署笔记/Claude Code 使用说明.md",
     "3.2-Ubuntu-Server配置笔记/Ubuntu-Server-Git环境搭建.md",
@@ -229,14 +228,10 @@
     "服务器的搭建/服务器搭建.md",
     "1.2-Openclaw 本地部署笔记/一些openclaw使用过程中遇到的疑问和痛点.md",
     "1.2-Openclaw 本地部署笔记/🦞 Openclaw本地部署笔记 MOC.md",
-    "1.2-Openclaw 本地部署笔记/Windows+WSL+Ubuntu本地部署.md",
-    "1.2-Openclaw 本地部署笔记/Openclaw Skills/stm-rt-thread-development/SKILL.md",
     "未命名 1.canvas",
-    "1.2-Openclaw 本地部署笔记/WSL2下STM32编译环境安装教程.md",
     "服务器的搭建/新建 文本文档.txt",
     "服务器的搭建",
     "新建文件夹",
-    "1.2-Openclaw 本地部署笔记/Ubuntu-server-OpenClaw本地部署.md",
     "2.1-IndexTTS本地部署[文本转语音]/images/Index-tts-picture9.png",
     "2.1-IndexTTS本地部署[文本转语音]/images/Index-tts-picture8.png",
     "2.1-IndexTTS本地部署[文本转语音]/images/Index-tts-picture7.png",
